@@ -187,10 +187,11 @@
     @media (max-width: 640px) {
       .page-width { width: min(var(--max), calc(100% - 28px)); }
       .nav-inner { flex-wrap: wrap; gap: 10px 14px; padding: 10px 0; }
-      .nav-identity { gap: 10px; }
+      .nav-identity { width: 100%; justify-content: space-between; gap: 10px; }
+      .nav-divider { display: none; }
       .qualcomm-logo { width: clamp(72px, 22vw, 98px); }
       .brand { gap: 8px; font-size: 16px; }
-      .nav-links { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 8px 14px; font-size: 10px; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px 14px; font-size: 10px; }
       .nav-links a { padding: 6px 0; }
       .nav-paper { padding: 8px 10px; }
       .hero { padding-top: 60px; }
