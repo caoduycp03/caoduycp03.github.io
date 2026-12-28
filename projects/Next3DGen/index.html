@@ -96,6 +96,7 @@
     .method-card::after { position: absolute; right: -55px; bottom: -95px; width: 230px; height: 230px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; content: ""; }
     .method-card h3 { position: relative; z-index: 1; margin: 16px 0 10px; font: 600 27px var(--display); letter-spacing: -.045em; }
     .method-card p { position: relative; z-index: 1; max-width: 480px; margin: 0; color: var(--muted); font-size: 15px; }
+    .method-card.large > p { max-width: 420px; }
     .method-icon { display: inline-grid; width: 35px; height: 35px; place-items: center; border: 1px solid currentColor; border-radius: 10px; color: var(--acid); font: 500 14px var(--mono); }
     .method-card:nth-child(2) .method-icon { color: var(--cyan); }
     .method-card:nth-child(3) .method-icon { color: var(--orange); }
@@ -188,16 +189,38 @@
     }
     @media (max-width: 640px) {
       .page-width { width: min(var(--max), calc(100% - 28px)); }
-      .qualcomm-logo { width: 98px; }
-      .nav-links a:not(.nav-paper) { display: none; }
+      .nav-inner { flex-wrap: wrap; gap: 10px 14px; padding: 10px 0; }
+      .nav-identity { gap: 10px; }
+      .qualcomm-logo { width: clamp(72px, 22vw, 98px); }
+      .brand { gap: 8px; font-size: 16px; }
+      .nav-links { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 8px 14px; font-size: 10px; }
+      .nav-links a { padding: 6px 0; }
+      .nav-paper { padding: 8px 10px; }
       .hero { padding-top: 60px; }
-      .hero h1 { font-size: clamp(52px, 17vw, 86px); }
+      .hero h1 { font-size: clamp(42px, 9vw, 58px); }
       .section { padding-top: 95px; }
+      .section[id] { scroll-margin-top: 120px; }
+      .section-heading { margin-bottom: 34px; }
       .section-rule { margin-top: 86px; }
-      .qual-grid { grid-template-columns: 1fr; }
-      .input-condition { min-height: 260px; padding: 14px; }
-      .viewer-host { height: 260px; }
+      .method-card.large { min-height: 0; }
+      .method-card.image-reward { min-height: 0; padding-bottom: 24px; }
+      .method-card.image-reward p, .method-card.rollout-card p { max-width: none; }
+      .reward-pair { position: relative; top: auto; right: auto; width: min(100%, 360px); height: auto; margin: 18px auto 0; transform: none; }
+      .reward-pair figure:first-child, .reward-pair figure:last-child { transform: none; }
+      .reward-pair figcaption { margin-top: 4px; }
+      .method-card.image-reward .method-footnote, .method-card.rollout-card .method-footnote { position: static; max-width: none; margin-top: 14px; }
+      .rollout-figure { position: static; display: block; width: min(100%, 320px); height: auto; margin: 18px auto 0; transform: none; }
+      .comparison-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 10px 10px; }
+      .comparison-columns span:first-child { grid-column: 1 / -1; }
+      .comparison-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 10px; }
+      .comparison-pair > div { min-width: 0; }
+      .comparison-pair > div:first-child { grid-column: 1 / -1; }
+      .input-condition { min-height: 190px; padding: 14px; }
+      .viewer-host { height: 220px; }
+      .metric-card { min-width: 0; max-width: 100%; -webkit-overflow-scrolling: touch; }
+      .metric-card header { flex-wrap: wrap; gap: 8px 12px; padding: 15px; }
       .metric-card th, .metric-card td { padding: 10px 11px; font-size: 10px; }
+      .bib-box { padding: 48px 14px 14px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -258,7 +281,7 @@
       <div class="section-heading reveal"><span class="section-index">02 / Method</span><h2>Reward-based post-training.</h2><p>Next3DGen enables pretrained 3D generators to self-improve through conditioning-specific automated rendering and reward pipelines, along with tree-structured rollouts designed for multi-stage architectures.</p></div>
       <div class="method-layout">
         <article class="method-card large reveal"><span class="method-icon">↗</span><h3>Text-to-3D reward</h3><p>Aesthetic and alignment signals from the best of 12 icosahedral views are combined with plausibility signals from a colored 3D point cloud to improve 3D quality while mitigating Janus artifacts.</p><div class="reward-visuals"><div class="reward-viewpoints"><img src="./assets/icosahedron_views.png" alt="Twelve icosahedral camera viewpoints"><span>12 icosahedral views</span></div><div class="reward-venn" role="img" aria-label="Aesthetic, Alignment, and Plausibility rewards overlap to evaluate text-to-3D quality"><span class="venn-circle venn-aesthetic">Aesthetic</span><span class="venn-circle venn-alignment">Alignment</span><span class="venn-circle venn-plausibility">Plausibility</span><span class="venn-caption">Complementary 3D Rewards</span></div></div></article>
-        <article class="method-card image-reward reveal"><span class="method-icon">◎</span><h3>Image-to-3D reward</h3><p>Reference-aligned similarity preserves input alignment, while antipodal aesthetic and plausibility rewards refine the unseen side.</p><div class="reward-pair"><figure><img src="./assets/frontal_view.png" alt="Reference-aligned view"><figcaption>Reference-aligned view</figcaption></figure><figure><img src="./assets/antipodal_view.png" alt="Antipodal view"><figcaption>Antipodal view</figcaption></figure></div><div class="method-footnote">Reference-aligned and antipodal views jointly provide full azimuthal coverage with minimal overlap.</div></article>
+        <article class="method-card image-reward reveal"><span class="method-icon">◎</span><h3>Image-to-3D reward</h3><p>Reference-aligned similarity preserves input alignment, while antipodal aesthetic and plausibility rewards refine the unseen side.</p><div class="reward-pair"><figure><img src="./assets/frontal_view.png" alt="Reference-aligned view"><figcaption>Reference-aligned view</figcaption></figure><figure><img src="./assets/antipodal_view.png" alt="Antipodal view"><figcaption>Antipodal view</figcaption></figure></div><div class="method-footnote">Reference-aligned and antipodal views provide full azimuthal coverage with minimal overlap.</div></article>
         <article class="method-card rollout-card reveal"><span class="method-icon">⌘</span><h3>Tree-structured rollouts</h3><p>Variants from the subsequent stage are compared fairly, with their rewards propagated back to the shared preceding stage.</p><img class="rollout-figure" src="./assets/multi_stage_adaptation.png" alt="Multi-stage adaptation rollout diagram"><div class="method-footnote">Joint training of all stages.</div></article>
       </div>
     </section>
