@@ -52,7 +52,7 @@
     .section-heading { max-width: none; margin-bottom: 46px; }
     .section-index { display: inline-block; color: var(--acid); font: 500 clamp(21px, 2.5vw, 31px)/1.12 var(--mono); }
     .section-heading h2 { margin: 16px 0 17px; font: 600 clamp(42px, 6vw, 82px)/.95 var(--display); letter-spacing: -.06em; }
-    .section-heading p { max-width: 650px; margin: 0; color: var(--muted); font-size: 17px; }
+    .section-heading p { max-width: 900px; margin: 0; color: var(--muted); font-size: 17px; }
     .section-rule { height: 1px; margin-top: 116px; background: var(--line); }
 
     .scroll-progress { position: fixed; inset: 0 0 auto; z-index: 50; height: 3px; transform-origin: left; transform: scaleX(0); background: var(--acid); box-shadow: 0 0 18px rgba(50,83,220,.75); }
@@ -85,7 +85,7 @@
     .author-line a { color: var(--ink); text-underline-offset: 4px; }
     .intro-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; align-items: start; }
     .intro-grid h3 { margin: 0; font: 500 15px var(--mono); color: var(--acid); }
-    .body-copy { max-width: 720px; color: #c5c5c0; font-size: 17px; }
+    .body-copy { max-width: 640px; color: #c5c5c0; font-size: 17px; text-align: justify; }
     .body-copy .accent { color: var(--acid); }
     .body-copy p { margin: 0 0 18px; }
     .body-copy p:last-child { margin-bottom: 0; }
@@ -249,7 +249,7 @@
         <div class="reveal"><h3 class="section-index">01 / Abstract</h3></div>
         <div class="body-copy reveal">
           <p>Recent large-scale pretrained 3D generators are powerful, yet their outputs are not explicitly optimized for user preferences or downstream tasks. They also face conditioning-specific limitations: text-conditioned models capture broad semantics but often lack fine-grained visual quality, while image-conditioned models preserve visible appearance but may produce implausible unseen regions.</p>
-          <p>We introduce <span class="accent">Next3DGen</span>, a unified reward-based post-training framework for text- and image-conditioned 3D generation across single- and multi-stage architectures. It uses conditioning-specific reward pipelines to improve visual quality, condition alignment, and 3D plausibility. For image-to-3D generation, complementary rewards preserve alignment with the reference image while improving unseen regions. For multi-stage generators, tree-structured rollouts jointly optimize geometry and texture through stage-specific credit assignment. Next3DGen consistently improves diverse pretrained generators while remaining training-efficient.</p>
+          <p>We introduce <span class="accent">Next3DGen</span>, a unified reward-based post-training framework for text- and image-conditioned 3D generation across single- and multi-stage architectures. It uses conditioning-specific reward pipelines to improve visual quality, condition alignment, and 3D plausibility. For image-to-3D generation, complementary rewards preserve alignment with the reference image while improving unseen regions. For multi-stage generators, tree-structured rollouts enable joint optimization of all stages through stage-specific credit assignment. Next3DGen consistently improves diverse pretrained generators while remaining training-efficient.</p>
         </div>
       </div>
     </section>
